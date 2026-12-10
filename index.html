@@ -247,6 +247,7 @@
           </div>
         </div>
 
+        <div id="posRestaurantBar" class="hidden px-3 py-2 bg-sky-50 border-b border-sky-200 text-xs space-y-1.5"></div>
         <div id="posCartList" class="flex-1 ticket-paper p-3 space-y-2 min-h-[260px] max-h-[430px] overflow-y-auto"></div>
 
         <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
@@ -510,6 +511,72 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== VISTA RESTAURANTE: SALÓN / MOZO MOBILE ==================== -->
+    <section id="viewRestaurant" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="utensils" class="w-4 h-4 text-emerald-600"></i>
+            Salón de Mesas · Toma de Comanda (Mozo)
+          </h2>
+          <p class="text-xs text-slate-500">Gestioná mesas (libre, ocupada, cuenta cerrada), enviá comandas a cocina y habilitá el cobro en Caja al cerrar la cuenta.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="btnToggleWaiterMobile" type="button" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg font-bold flex items-center gap-1.5">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span id="lblWaiterMobileMode">Modo Mozo Móvil</span>
+          </button>
+          <button id="btnAddRestaurantTable" type="button" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Agregar Mesa</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="restKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <div id="restLayoutWrap" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div id="restTablesCol" class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Mapa de Mesas</h3>
+            <div class="flex items-center gap-2 text-[11px] font-semibold">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Libre</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Ocupada (Abierta)</span>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800">Cerrada (A Cobrar)</span>
+            </div>
+          </div>
+          <div id="restTablesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div id="restComandaCol" class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div id="restTableDetailPanel">
+            <div class="text-center py-10 text-slate-400 text-xs space-y-2">
+              <i data-lucide="utensils-crossed" class="w-8 h-8 mx-auto opacity-50"></i>
+              <p class="font-semibold">Tocá una mesa para abrirla, cargar comandas del menú o cerrar la cuenta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA COCINA: DESPACHO DE COMANDAS ==================== -->
+    <section id="viewKitchen" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="chef-hat" class="w-4 h-4 text-amber-600"></i>
+            Monitor de Cocina (KDS)
+          </h2>
+          <p class="text-xs text-slate-500">Comandas recibidas desde las mesas. Despachá cada pedido para avisar al salón.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" data-kds-filter="pendiente" class="kds-filter-btn px-3 py-1.5 rounded-lg font-bold bg-amber-600 text-white">Pendientes</button>
+          <button type="button" data-kds-filter="despachada" class="kds-filter-btn px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700">Despachadas</button>
+        </div>
+      </div>
+      <div id="kitchenQueueGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== VISTA GIMNASIO: CUOTAS Y ACCESO QR ==================== -->
@@ -1910,10 +1977,14 @@
       <div class="p-4 overflow-y-auto flex-1 bg-slate-100">
         <div id="printTicketArea" class="ticket-paper p-4 rounded-xl border border-slate-300 text-xs space-y-2.5 text-slate-900 shadow-xs"></div>
       </div>
-      <div class="p-3 bg-white border-t border-slate-200 grid grid-cols-2 gap-2 shrink-0">
+      <div class="p-3 bg-white border-t border-slate-200 grid grid-cols-3 gap-2 shrink-0">
         <button type="button" data-close-modal="printTicketModal" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs">Cerrar</button>
-        <button type="button" id="btnDoPrintTicket" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
-          <i data-lucide="printer" class="w-4 h-4"></i>
+        <button type="button" id="btnDownloadTicketHtml" class="py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Descargar</span>
+        </button>
+        <button type="button" id="btnDoPrintTicket" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
           <span>Imprimir Ticket</span>
         </button>
       </div>
@@ -2134,6 +2205,23 @@
             { id: 'ct2', code: '602', name: 'Agua Mineral 500ml', unit: 'un', price: 1500, stock: 60, lot: '', expiry: '' },
             { id: 'ct3', code: '603', name: 'Bebida Isotónica 500ml', unit: 'un', price: 2400, stock: 40, lot: '', expiry: '' }
           ]
+        },
+        restaurante: {
+          requireClientOnSale: false,
+          requireCardBatchCoupon: false,
+          stockOnInvoice: true,
+          label: 'Restaurante / Bar',
+          modules: { weight: false, lots: false, units: false, orders: false, credit: false, restaurant: true },
+          products: [
+            { id: 'r1', code: '701', name: 'Milanesa Napolitana c/ Fritas', unit: 'un', price: 14500, stock: 50, lot: '', expiry: '' },
+            { id: 'r2', code: '702', name: 'Pizza Muzzarella Grande', unit: 'un', price: 13000, stock: 40, lot: '', expiry: '' },
+            { id: 'r3', code: '703', name: 'Hamburguesa Completa c/ Papas', unit: 'un', price: 11800, stock: 45, lot: '', expiry: '' },
+            { id: 'r4', code: '704', name: 'Ensalada César con Pollo', unit: 'un', price: 9800, stock: 30, lot: '', expiry: '' },
+            { id: 'r5', code: '705', name: 'Sorrentinos de Jamón y Queso', unit: 'un', price: 12900, stock: 35, lot: '', expiry: '' },
+            { id: 'r6', code: '706', name: 'Pinta Cerveza Artesanal', unit: 'un', price: 4800, stock: 120, lot: '', expiry: '' },
+            { id: 'r7', code: '707', name: 'Gaseosa / Agua 500ml', unit: 'un', price: 2500, stock: 150, lot: '', expiry: '' },
+            { id: 'r8', code: '708', name: 'Flan Casero c/ Dulce y Crema', unit: 'un', price: 4200, stock: 40, lot: '', expiry: '' }
+          ]
         }
       };
 
@@ -2144,7 +2232,8 @@
         { key: 'orders', title: 'Órdenes de Trabajo / Turnos', desc: 'Agrega agenda de trabajos/turnos para talleres, peluquerías o electrónica.' },
         { key: 'gym', title: 'Gimnasio: Cuotas y Acceso QR', desc: 'Gestión de socios, pago de cuotas mensuales, credenciales QR y control de molinete.' },
         { key: 'parking', title: 'Estacionamiento / Cochera', desc: 'Mapa de plazas ampliable, ingreso/salida de vehículos y cálculo automático por hora.' },
-        { key: 'courts', title: 'Reservas de Canchas / Deportes', desc: 'Agenda por cancha (Fútbol, Pádel), control de disponibilidad y cálculo de seña %.' }
+        { key: 'courts', title: 'Reservas de Canchas / Deportes', desc: 'Agenda por cancha (Fútbol, Pádel), control de disponibilidad y cálculo de seña %.' },
+        { key: 'restaurant', title: 'Restaurante: Mesas, Mozo y Cocina', desc: 'Salón de mesas (libre/ocupada/cerrada, comensales), toma de comanda móvil, despacho de cocina y cobro tras cierre.' }
       ];
 
       function buildInitialState() {
@@ -2252,7 +2341,19 @@
           orders: [
             { id: 'o1', date: new Date().toISOString().slice(0, 10), time: '10:00', durationMin: 120, professional: 'Martín (Mecánico)', client: 'Carlos / AB123CD', desc: 'Service 10.000 km + Filtros', amount: 65000, status: 'En proceso' },
             { id: 'o2', date: new Date().toISOString().slice(0, 10), time: '15:30', durationMin: 90, professional: 'Camila (Estilista)', client: 'Laura Gómez', desc: 'Coloración + Nutrición', amount: 28000, status: 'Listo' }
-          ]
+          ],
+          restaurant: {
+            nextComandaNum: 1,
+            tables: [
+              { id: 't1', number: 1, capacity: 4, status: 'libre', guests: 0, waiter: '', openedAt: null, items: [] },
+              { id: 't2', number: 2, capacity: 4, status: 'libre', guests: 0, waiter: '', openedAt: null, items: [] },
+              { id: 't3', number: 3, capacity: 2, status: 'libre', guests: 0, waiter: '', openedAt: null, items: [] },
+              { id: 't4', number: 4, capacity: 6, status: 'libre', guests: 0, waiter: '', openedAt: null, items: [] },
+              { id: 't5', number: 5, capacity: 4, status: 'libre', guests: 0, waiter: '', openedAt: null, items: [] },
+              { id: 't6', number: 6, capacity: 2, status: 'libre', guests: 0, waiter: '', openedAt: null, items: [] }
+            ],
+            kitchenQueue: []
+          }
         };
       }
 
@@ -2314,6 +2415,9 @@
               if (!parsed.courts) {
                 parsed.courts = buildInitialState().courts;
               }
+              if (!parsed.restaurant) {
+                parsed.restaurant = buildInitialState().restaurant;
+              }
               if (typeof parsed.stockOnInvoice !== 'boolean') {
                 parsed.stockOnInvoice = true;
               }
@@ -2356,6 +2460,11 @@
       let state = loadState();
       let cart = [];
       let activeTab = 'pos';
+      let activeRestaurantTableId = null;
+      let selectedSalonTableId = null;
+      let waiterMobileMode = false;
+      let kitchenFilter = 'pendiente';
+      let lastPrintedTicket = null;
       let selectedPayMethod = 'Efectivo';
       let isBudgetMode = false;
 
@@ -2458,6 +2567,11 @@
         tabs.push({ id: 'credit', label: state.modules.credit ? 'Clientes / Crédito' : 'Maestro Clientes', icon: 'users' });
         if (state.modules.orders) tabs.push({ id: 'orders', label: 'Órdenes / Turnos', icon: 'clipboard-list' });
         if (state.modules.courts) tabs.push({ id: 'courts', label: 'Canchas / Reservas', icon: 'calendar-check' });
+        if (state.modules.restaurant) {
+          const pendCom = (state.restaurant && state.restaurant.kitchenQueue ? state.restaurant.kitchenQueue.filter(c => c.status === 'pendiente').length : 0);
+          tabs.push({ id: 'restaurant', label: 'Salón / Mozo', icon: 'utensils' });
+          tabs.push({ id: 'kitchen', label: pendCom ? `Cocina (${pendCom})` : 'Cocina', icon: 'chef-hat' });
+        }
         if (isStoreAdmin) tabs.push({ id: 'catalog', label: 'Artículos y Precios', icon: 'package' });
         if (isStoreAdmin) tabs.push({ id: 'metrics', label: 'Métricas', icon: 'bar-chart-3' });
         if (isStoreAdmin) tabs.push({ id: 'company', label: 'Empresa y Usuarios', icon: 'building-2' });
@@ -2480,7 +2594,7 @@
           });
         });
 
-        ['viewPos', 'viewParking', 'viewCourts', 'viewGym', 'viewCredit', 'viewOrders', 'viewCatalog', 'viewMetrics', 'viewCompany', 'viewConfig'].forEach(v => document.getElementById(v).classList.add('hidden'));
+        ['viewPos', 'viewParking', 'viewCourts', 'viewRestaurant', 'viewKitchen', 'viewGym', 'viewCredit', 'viewOrders', 'viewCatalog', 'viewMetrics', 'viewCompany', 'viewConfig'].forEach(v => document.getElementById(v).classList.add('hidden'));
         if (activeTab === 'pos') { document.getElementById('viewPos').classList.remove('hidden'); renderPOS(); }
         else if (activeTab === 'parking') { document.getElementById('viewParking').classList.remove('hidden'); renderParkingView(); }
         else if (activeTab === 'gym') { document.getElementById('viewGym').classList.remove('hidden'); renderGymView(); }
@@ -2489,6 +2603,8 @@
         else if (activeTab === 'credit') { document.getElementById('viewCredit').classList.remove('hidden'); renderCreditView(); }
         else if (activeTab === 'orders') { document.getElementById('viewOrders').classList.remove('hidden'); renderOrdersView(); }
         else if (activeTab === 'courts') { document.getElementById('viewCourts').classList.remove('hidden'); renderCourtsView(); }
+        else if (activeTab === 'restaurant') { document.getElementById('viewRestaurant').classList.remove('hidden'); renderRestaurantView(); }
+        else if (activeTab === 'kitchen') { document.getElementById('viewKitchen').classList.remove('hidden'); renderKitchenView(); }
         else if (activeTab === 'catalog') { document.getElementById('viewCatalog').classList.remove('hidden'); renderCatalogView(); }
         else if (activeTab === 'config') { document.getElementById('viewConfig').classList.remove('hidden'); renderConfigView(); }
 
@@ -2589,6 +2705,7 @@
 
       // ==================== POS ====================
       function renderPOS() {
+        renderPosRestaurantBar();
         const weightBox = document.getElementById('posWeightBox');
         if (state.modules.weight) weightBox.classList.remove('hidden');
         else weightBox.classList.add('hidden');
@@ -2933,7 +3050,7 @@
         showToast(isBudgetMode ? 'Modo Presupuesto activado · Tema oscuro' : 'Modo Facturación restaurado', 'info');
       });
 
-      document.getElementById('btnClearCart').addEventListener('click', () => { cart = []; renderCart(); });
+      document.getElementById('btnClearCart').addEventListener('click', () => { cart = []; activeRestaurantTableId = null; renderPosRestaurantBar(); renderCart(); });
 
       document.getElementById('posSearchForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -3389,8 +3506,24 @@
           isBudget: !!isBudgetMode,
           stockDeducted: deductNow,
           remitoNumber: null,
+          tableInfo: activeRestaurantTableId ? (() => {
+            const tb = state.restaurant && state.restaurant.tables.find(x => x.id === activeRestaurantTableId);
+            return tb ? `Mesa ${tb.number} (${tb.guests} comensales) · Mozo: ${tb.waiter || '-'}` : null;
+          })() : null,
           items: cart.map(c => ({ id: c.id, name: c.name, qty: c.qty, unit: c.unit, price: c.price, subtotal: c.price * c.qty }))
         });
+        if (activeRestaurantTableId && state.restaurant) {
+          const tb = state.restaurant.tables.find(x => x.id === activeRestaurantTableId);
+          if (tb) {
+            tb.status = 'libre';
+            tb.guests = 0;
+            tb.waiter = '';
+            tb.openedAt = null;
+            tb.items = [];
+          }
+          state.restaurant.kitchenQueue = state.restaurant.kitchenQueue.filter(k => k.tableId !== activeRestaurantTableId || k.status === 'despachada');
+          activeRestaurantTableId = null;
+        }
 
         if (deductNow && invoiceStockLog.length) {
           recordStockMovement({
@@ -3414,6 +3547,7 @@
 
       function openPrintTicketModal(t) {
         if (!t) return;
+        lastPrintedTicket = t;
         const sp = state.storeProfile || {};
         const clientObj = t.clientId ? state.creditClients.find(c => c.id === t.clientId) : null;
         const pList = Array.isArray(t.payments) && t.payments.length ? t.payments : [{ method: t.payMethod, amount: t.finalTotal }];
@@ -3436,6 +3570,7 @@
             </div>
             <div class="mt-1 pt-1 border-t border-slate-200 font-semibold text-slate-800">
               <div>Cliente: ${t.clientName || 'Consumidor Final'}</div>
+              ${t.tableInfo ? `<div class="text-[10px] text-emerald-700 font-bold">${t.tableInfo}</div>` : ''}
               ${clientObj && clientObj.phone ? `<div class="text-[10px] text-slate-500">Tel: ${clientObj.phone}</div>` : ''}
             </div>
           </div>
@@ -3464,7 +3599,30 @@
       }
 
       document.getElementById('btnDoPrintTicket').addEventListener('click', () => {
-        window.print();
+        try {
+          window.print();
+          if (window.self !== window.top) {
+            showToast('Si la vista previa bloquea la impresora, usá "Descargar" o abrilo en pestaña/GitHub Pages.', 'info');
+          }
+        } catch (e) {
+          showToast('Usá el botón "Descargar" para guardar o imprimir el ticket.', 'info');
+        }
+      });
+
+      document.getElementById('btnDownloadTicketHtml').addEventListener('click', () => {
+        const area = document.getElementById('printTicketArea');
+        if (!area || !lastPrintedTicket) return;
+        const docHtml = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Ticket ${lastPrintedTicket.number}</title><style>body{font-family:monospace;max-width:300px;margin:16px auto;color:#111;font-size:12px;}img{max-height:48px;display:block;margin:0 auto 6px;}hr{border:none;border-top:1px dashed #999;margin:8px 0;}.flex{display:flex;justify-content:space-between;gap:8px;}.text-center{text-align:center;}.font-bold,.font-extrabold{font-weight:700;}</style></head><body>${area.innerHTML}<script>window.onload=function(){window.print();};<\/script></body></html>`;
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ticket-${lastPrintedTicket.number.replace(/[^a-zA-Z0-9_-]/g, '_')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Ticket ${lastPrintedTicket.number} descargado listo para imprimir.`, 'success');
       });
 
       // ==================== CAJA: APERTURA, CIERRE, ARQUEO Y COMPROBANTES ====================
@@ -4066,7 +4224,7 @@
               (t.stockDeducted
                 ? `<div class="text-[11px] bg-emerald-50 text-emerald-800 px-2 py-1 rounded font-semibold">Stock descontado${t.remitoNumber ? ' · ' + t.remitoNumber : ' en factura'}</div>`
                 : `<div class="text-[11px] bg-amber-50 text-amber-800 px-2 py-1.5 rounded font-semibold flex items-center justify-between gap-2"><span>${t.remitoNumber ? `Entrega parcial (${t.remitoNumber}) · Restan ítems` : 'Pendiente de Remito'}</span><button type="button" data-emit-remito="${t.id}" class="px-2 py-0.5 bg-sky-600 hover:bg-sky-700 text-white rounded text-[10px] font-bold">Emitir Remito</button></div>`)
-              + `<div class="pt-1 flex justify-end"><button type="button" data-sales-return="${t.id}" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-[11px] font-bold">Devolución de Venta</button></div>`
+              + `<div class="pt-1 flex justify-end gap-2"><button type="button" data-reprint-ticket="${t.id}" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded text-[11px] font-bold">Imprimir Ticket</button><button type="button" data-sales-return="${t.id}" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-[11px] font-bold">Devolución de Venta</button></div>`
             ) : ''}
           </div>
           <div class="border-t border-dashed border-slate-300 pt-2 mt-3 space-y-1">
@@ -4085,6 +4243,10 @@
         const remBtn = box.querySelector('[data-emit-remito]');
         if (remBtn) {
           remBtn.addEventListener('click', () => emitRemitoForTicket(remBtn.getAttribute('data-emit-remito'), true));
+        }
+        const rprBtn = box.querySelector('[data-reprint-ticket]');
+        if (rprBtn) {
+          rprBtn.addEventListener('click', () => openPrintTicketModal(t));
         }
         const retBtn = box.querySelector('[data-sales-return]');
         if (retBtn) {
@@ -4743,6 +4905,472 @@
         document.getElementById('crtSumDeposit').textContent = fmtMoney(dep);
         document.getElementById('crtSumBalance').textContent = fmtMoney(bal);
       }
+
+      // ==================== RESTAURANTE: MESAS, MOZO MOBILE, COCINA Y CAJA ====================
+      function renderPosRestaurantBar() {
+        const bar = document.getElementById('posRestaurantBar');
+        if (!bar) return;
+        if (!state.modules.restaurant || !state.restaurant) {
+          bar.classList.add('hidden');
+          return;
+        }
+        const closedTables = state.restaurant.tables.filter(t => t.status === 'cerrada');
+        const openCount = state.restaurant.tables.filter(t => t.status === 'ocupada').length;
+        if (!closedTables.length && !activeRestaurantTableId && !openCount) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        const activeTb = activeRestaurantTableId ? state.restaurant.tables.find(t => t.id === activeRestaurantTableId) : null;
+        bar.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sky-900 flex items-center gap-1">
+              <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+              ${activeTb ? `Cobrando Mesa ${activeTb.number} (${activeTb.guests} comensales)` : `Mesas cerradas listas para cobrar: ${closedTables.length}`}
+            </span>
+            ${openCount ? `<span class="text-[11px] text-amber-700 font-semibold">${openCount} mesa(s) abierta(s) — requieren cierre del mozo</span>` : ''}
+          </div>
+          ${closedTables.length ? `
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${closedTables.map(tb => {
+                const tot = tb.items.reduce((a, it) => a + it.qty * it.price, 0);
+                return `<button type="button" data-pos-load-table="${tb.id}" class="px-2.5 py-1 rounded-lg font-bold text-[11px] border ${activeRestaurantTableId === tb.id ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-sky-900 border-sky-300 hover:bg-sky-100'}">Mesa ${tb.number} · ${fmtMoney(tot)}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+        `;
+        bar.querySelectorAll('[data-pos-load-table]').forEach(btn => {
+          btn.addEventListener('click', () => loadClosedTableIntoCart(btn.getAttribute('data-pos-load-table')));
+        });
+        lucide.createIcons();
+      }
+
+      function loadClosedTableIntoCart(tableId) {
+        const tb = state.restaurant.tables.find(t => t.id === tableId);
+        if (!tb) return;
+        if (tb.status !== 'cerrada') {
+          showToast('La mesa debe estar cerrada por el mozo antes de poder cobrar en Caja.', 'error');
+          return;
+        }
+        if (!tb.items.length) {
+          showToast('La mesa no tiene consumos cargados.', 'error');
+          return;
+        }
+        activeRestaurantTableId = tb.id;
+        cart = tb.items.map(it => {
+          const prod = state.products.find(p => p.id === it.productId);
+          return {
+            id: it.productId,
+            name: it.name,
+            unit: prod ? prod.unit : 'un',
+            price: it.price,
+            qty: it.qty,
+            lot: '',
+            expiry: '',
+            cashOnly: prod ? !!prod.cashOnly : false
+          };
+        });
+        activeTab = 'pos';
+        renderShell();
+        showToast(`Mesa ${tb.number} cargada en Caja para cobrar.`, 'success');
+      }
+
+      function renderRestaurantView() {
+        if (!state.restaurant) state.restaurant = buildInitialState().restaurant;
+        const tables = state.restaurant.tables;
+        const libres = tables.filter(t => t.status === 'libre').length;
+        const ocupadas = tables.filter(t => t.status === 'ocupada').length;
+        const cerradas = tables.filter(t => t.status === 'cerrada').length;
+        const comensales = tables.reduce((a, t) => a + (t.status !== 'libre' ? (t.guests || 0) : 0), 0);
+
+        document.getElementById('restKpis').innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm"><div class="text-[11px] font-bold text-slate-500 uppercase">Libres</div><div class="text-xl font-extrabold text-emerald-600 font-mono-tech">${libres}</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm"><div class="text-[11px] font-bold text-slate-500 uppercase">Ocupadas (Abiertas)</div><div class="text-xl font-extrabold text-amber-600 font-mono-tech">${ocupadas}</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm"><div class="text-[11px] font-bold text-slate-500 uppercase">Cerradas (A Cobrar)</div><div class="text-xl font-extrabold text-sky-600 font-mono-tech">${cerradas}</div></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm"><div class="text-[11px] font-bold text-slate-500 uppercase">Comensales</div><div class="text-xl font-extrabold text-slate-900 font-mono-tech">${comensales}</div></div>
+        `;
+
+        const wrap = document.getElementById('restLayoutWrap');
+        const tCol = document.getElementById('restTablesCol');
+        const cCol = document.getElementById('restComandaCol');
+        if (waiterMobileMode) {
+          wrap.className = 'max-w-md mx-auto space-y-4';
+          tCol.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3';
+          cCol.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3';
+          document.getElementById('lblWaiterMobileMode').textContent = 'Vista Desktop';
+        } else {
+          wrap.className = 'grid grid-cols-1 lg:grid-cols-12 gap-4';
+          tCol.className = 'lg:col-span-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3';
+          cCol.className = 'lg:col-span-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3';
+          document.getElementById('lblWaiterMobileMode').textContent = 'Modo Mozo Móvil';
+        }
+
+        const grid = document.getElementById('restTablesGrid');
+        grid.innerHTML = tables.map(t => {
+          const total = t.items.reduce((a, it) => a + it.qty * it.price, 0);
+          const isSel = selectedSalonTableId === t.id;
+          const colorCls = t.status === 'libre'
+            ? 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100'
+            : t.status === 'ocupada'
+              ? 'border-amber-300 bg-amber-50 hover:bg-amber-100'
+              : 'border-sky-400 bg-sky-50 hover:bg-sky-100';
+          const badgeCls = t.status === 'libre'
+            ? 'bg-emerald-600 text-white'
+            : t.status === 'ocupada'
+              ? 'bg-amber-600 text-white'
+              : 'bg-sky-700 text-white';
+          const statusLbl = t.status === 'libre' ? 'LIBRE' : t.status === 'ocupada' ? 'OCUPADA' : 'CERRADA';
+          return `
+            <button type="button" data-select-table="${t.id}" class="text-left p-3 rounded-xl border-2 transition ${colorCls} ${isSel ? 'ring-2 ring-slate-900' : ''}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-extrabold text-sm text-slate-900">Mesa ${t.number}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${statusLbl}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-1">
+                ${t.status === 'libre'
+                  ? `Capacidad: ${t.capacity} pers.`
+                  : `${t.guests} comensales · ${t.waiter || 'Mozo'}`}
+              </div>
+              ${t.status !== 'libre' ? `<div class="font-mono-tech font-bold text-xs text-slate-900 mt-1">${fmtMoney(total)}</div>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-select-table]').forEach(b => {
+          b.addEventListener('click', () => {
+            selectedSalonTableId = b.getAttribute('data-select-table');
+            renderRestaurantTableDetail();
+            renderRestaurantView();
+          });
+        });
+
+        renderRestaurantTableDetail();
+        lucide.createIcons();
+      }
+
+      function renderRestaurantTableDetail() {
+        const panel = document.getElementById('restTableDetailPanel');
+        const tb = state.restaurant.tables.find(t => t.id === selectedSalonTableId);
+        if (!tb) {
+          panel.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs space-y-2"><i data-lucide="utensils-crossed" class="w-8 h-8 mx-auto opacity-50"></i><p class="font-semibold">Tocá una mesa para abrirla, cargar comandas del menú o cerrar la cuenta.</p></div>`;
+          return;
+        }
+
+        if (tb.status === 'libre') {
+          panel.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <h3 class="font-bold text-sm text-slate-900">Abrir Mesa ${tb.number} (Libre · Cap. ${tb.capacity})</h3>
+                ${state.restaurant.tables.length > 1 ? `<button type="button" id="btnDelFreeTable" class="text-xs text-rose-600 hover:underline font-semibold">Eliminar mesa</button>` : ''}
+              </div>
+              <form id="openTableForm" class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-1">Cant. Comensales</label>
+                    <input id="openTableGuests" type="number" min="1" max="30" value="${Math.min(2, tb.capacity)}" required class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono-tech font-bold" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-1">Mozo</label>
+                    <input id="openTableWaiter" type="text" value="${getCurrentUser().name}" required class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm">Ocupar Mesa e Iniciar Pedido</button>
+              </form>
+            </div>
+          `;
+          const delBtn = document.getElementById('btnDelFreeTable');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => {
+              state.restaurant.tables = state.restaurant.tables.filter(x => x.id !== tb.id);
+              selectedSalonTableId = null;
+              saveState();
+              renderRestaurantView();
+            });
+          }
+          document.getElementById('openTableForm').addEventListener('submit', e => {
+            e.preventDefault();
+            tb.status = 'ocupada';
+            tb.guests = Math.max(1, parseInt(document.getElementById('openTableGuests').value, 10) || 1);
+            tb.waiter = document.getElementById('openTableWaiter').value.trim() || getCurrentUser().name;
+            tb.openedAt = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            tb.items = [];
+            saveState();
+            renderRestaurantView();
+            showToast(`Mesa ${tb.number} abierta (${tb.guests} comensales).`, 'success');
+          });
+          return;
+        }
+
+        const total = tb.items.reduce((a, it) => a + it.qty * it.price, 0);
+        const draftCount = tb.items.filter(it => it.status === 'borrador').length;
+        const menuProducts = state.products || [];
+
+        panel.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Mesa ${tb.number} · ${tb.guests} comensales</h3>
+                <p class="text-[11px] text-slate-500">Mozo: ${tb.waiter} · Apertura: ${tb.openedAt || '--'} · Estado: <span class="font-bold uppercase">${tb.status === 'ocupada' ? 'Abierta' : 'Cuenta Cerrada'}</span></p>
+              </div>
+              <div class="font-mono-tech font-extrabold text-base text-emerald-700">${fmtMoney(total)}</div>
+            </div>
+
+            ${tb.status === 'ocupada' ? `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-700">Agregar del Menú</span>
+                  <input id="restMenuSearch" type="text" placeholder="Buscar plato o bebida..." class="px-2.5 py-1 border border-slate-300 rounded-lg text-xs w-44" />
+                </div>
+                <div id="restMenuButtons" class="grid grid-cols-2 gap-1.5 max-h-40 overflow-y-auto">
+                  ${menuProducts.map(pr => `
+                    <button type="button" data-rest-add="${pr.id}" class="rest-menu-item text-left p-2 rounded-lg border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 text-xs transition" data-name="${pr.name.toLowerCase()}">
+                      <div class="font-bold text-slate-800 truncate">${pr.name}</div>
+                      <div class="font-mono-tech text-[11px] text-emerald-700 font-bold">${fmtMoney(pr.price)}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="p-2.5 bg-sky-50 border border-sky-200 rounded-lg text-xs text-sky-900 font-semibold">
+                Cuenta cerrada por el mozo. Ya podés enviarla a Caja para cobrar.
+              </div>
+            `}
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-700">Comanda / Consumo de la Mesa</div>
+              <div class="divide-y divide-slate-100 max-h-52 overflow-y-auto border border-slate-200 rounded-xl px-2.5">
+                ${tb.items.length ? tb.items.map(it => {
+                  const stBadge = it.status === 'borrador'
+                    ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">Sin enviar</span>'
+                    : it.status === 'en_cocina'
+                      ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">En Cocina</span>'
+                      : '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Despachado</span>';
+                  return `
+                    <div class="py-2 text-xs space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="font-bold text-slate-900 truncate">${it.qty}x ${it.name}</div>
+                          <div class="flex items-center gap-1.5 mt-0.5">${stBadge}<span class="font-mono-tech text-slate-500">${fmtMoney(it.qty * it.price)}</span></div>
+                        </div>
+                        ${tb.status === 'ocupada' && it.status === 'borrador' ? `
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-rest-qty="-1" data-line="${it.lineId}" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 font-bold">-</button>
+                            <button type="button" data-rest-qty="1" data-line="${it.lineId}" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 font-bold">+</button>
+                          </div>
+                        ` : ''}
+                      </div>
+                      ${tb.status === 'ocupada' && it.status === 'borrador' ? `
+                        <input type="text" data-rest-note="${it.lineId}" value="${it.notes || ''}" placeholder="Nota cocina (ej: sin sal, punto medio)..." class="w-full px-2 py-1 border border-slate-200 rounded text-[11px]" />
+                      ` : (it.notes ? `<div class="text-[11px] text-amber-700 italic">Nota: ${it.notes}</div>` : '')}
+                    </div>
+                  `;
+                }).join('') : '<p class="py-4 text-center text-xs text-slate-400">Todavía no cargaste platos ni bebidas en esta mesa.</p>'}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              ${tb.status === 'ocupada' ? `
+                <button type="button" id="btnSendTableToKitchen" ${draftCount === 0 ? 'disabled' : ''} class="py-2.5 px-3 bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 text-white rounded-xl font-bold text-xs">
+                  Enviar Comanda a Cocina (${draftCount})
+                </button>
+                <button type="button" id="btnCloseTableAccount" ${tb.items.length === 0 ? 'disabled' : ''} class="py-2.5 px-3 bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-xl font-bold text-xs">
+                  Cerrar Cuenta (Habilitar Cobro)
+                </button>
+              ` : `
+                <button type="button" id="btnSendTableToPos" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs">
+                  Cobrar en Caja (${fmtMoney(total)})
+                </button>
+                <button type="button" id="btnReopenTable" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs">
+                  Reabrir Mesa (Seguir pidiendo)
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+
+        const searchEl = document.getElementById('restMenuSearch');
+        if (searchEl) {
+          searchEl.addEventListener('input', () => {
+            const q = searchEl.value.trim().toLowerCase();
+            panel.querySelectorAll('.rest-menu-item').forEach(el => {
+              el.classList.toggle('hidden', q && !el.getAttribute('data-name').includes(q));
+            });
+          });
+        }
+
+        panel.querySelectorAll('[data-rest-add]').forEach(b => {
+          b.addEventListener('click', () => {
+            const prod = state.products.find(p => p.id === b.getAttribute('data-rest-add'));
+            if (!prod) return;
+            const existing = tb.items.find(it => it.productId === prod.id && it.status === 'borrador');
+            if (existing) existing.qty += 1;
+            else tb.items.push({ lineId: 'rl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), productId: prod.id, name: prod.name, qty: 1, price: prod.price, notes: '', status: 'borrador' });
+            saveState();
+            renderRestaurantView();
+          });
+        });
+
+        panel.querySelectorAll('[data-rest-qty]').forEach(b => {
+          b.addEventListener('click', () => {
+            const delta = parseInt(b.getAttribute('data-rest-qty'), 10);
+            const lid = b.getAttribute('data-line');
+            const idx = tb.items.findIndex(it => it.lineId === lid && it.status === 'borrador');
+            if (idx === -1) return;
+            tb.items[idx].qty += delta;
+            if (tb.items[idx].qty <= 0) tb.items.splice(idx, 1);
+            saveState();
+            renderRestaurantView();
+          });
+        });
+
+        panel.querySelectorAll('[data-rest-note]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const it = tb.items.find(x => x.lineId === inp.getAttribute('data-rest-note'));
+            if (it) { it.notes = inp.value.trim(); saveState(); }
+          });
+        });
+
+        const btnKitchen = document.getElementById('btnSendTableToKitchen');
+        if (btnKitchen) {
+          btnKitchen.addEventListener('click', () => {
+            const drafts = tb.items.filter(it => it.status === 'borrador');
+            if (!drafts.length) return;
+            const comNum = state.restaurant.nextComandaNum || 1;
+            state.restaurant.nextComandaNum = comNum + 1;
+            state.restaurant.kitchenQueue.unshift({
+              id: 'kds_' + Date.now(),
+              comandaNum: comNum,
+              tableId: tb.id,
+              tableNumber: tb.number,
+              waiter: tb.waiter,
+              guests: tb.guests,
+              time: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+              status: 'pendiente',
+              items: drafts.map(d => ({ lineId: d.lineId, name: d.name, qty: d.qty, notes: d.notes || '' }))
+            });
+            drafts.forEach(d => { d.status = 'en_cocina'; });
+            saveState();
+            renderShell();
+            showToast(`Comanda #${comNum} (Mesa ${tb.number}) enviada a Cocina.`, 'success');
+          });
+        }
+
+        const btnCloseAcc = document.getElementById('btnCloseTableAccount');
+        if (btnCloseAcc) {
+          btnCloseAcc.addEventListener('click', () => {
+            if (tb.items.some(it => it.status === 'borrador')) {
+              showToast('Tenés ítems sin enviar a cocina. Envialos o quitalos antes de cerrar la cuenta.', 'error');
+              return;
+            }
+            tb.status = 'cerrada';
+            saveState();
+            renderRestaurantView();
+            showToast(`Cuenta de Mesa ${tb.number} cerrada. Ya se puede cobrar en Caja.`, 'success');
+          });
+        }
+
+        const btnToPos = document.getElementById('btnSendTableToPos');
+        if (btnToPos) {
+          btnToPos.addEventListener('click', () => loadClosedTableIntoCart(tb.id));
+        }
+
+        const btnReopen = document.getElementById('btnReopenTable');
+        if (btnReopen) {
+          btnReopen.addEventListener('click', () => {
+            tb.status = 'ocupada';
+            saveState();
+            renderRestaurantView();
+            showToast(`Mesa ${tb.number} reabierta.`, 'info');
+          });
+        }
+      }
+
+      document.getElementById('btnToggleWaiterMobile').addEventListener('click', () => {
+        waiterMobileMode = !waiterMobileMode;
+        renderRestaurantView();
+      });
+
+      document.getElementById('btnAddRestaurantTable').addEventListener('click', () => {
+        if (!state.restaurant) state.restaurant = buildInitialState().restaurant;
+        const maxNum = state.restaurant.tables.reduce((m, t) => Math.max(m, t.number), 0);
+        state.restaurant.tables.push({
+          id: 't_' + Date.now(),
+          number: maxNum + 1,
+          capacity: 4,
+          status: 'libre',
+          guests: 0,
+          waiter: '',
+          openedAt: null,
+          items: []
+        });
+        saveState();
+        renderRestaurantView();
+        showToast(`Mesa ${maxNum + 1} agregada al salón.`, 'success');
+      });
+
+      function renderKitchenView() {
+        if (!state.restaurant) state.restaurant = buildInitialState().restaurant;
+        document.querySelectorAll('.kds-filter-btn').forEach(b => {
+          const active = b.getAttribute('data-kds-filter') === kitchenFilter;
+          b.className = `kds-filter-btn px-3 py-1.5 rounded-lg font-bold ${active ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+        });
+
+        const list = state.restaurant.kitchenQueue.filter(k => k.status === kitchenFilter);
+        const grid = document.getElementById('kitchenQueueGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-slate-200 p-8 text-center text-xs text-slate-400">No hay comandas ${kitchenFilter === 'pendiente' ? 'pendientes en cocina' : 'despachadas'}.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(k => `
+          <div class="bg-white rounded-xl border-2 ${k.status === 'pendiente' ? 'border-amber-400' : 'border-emerald-300'} p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div>
+                <div class="font-extrabold text-sm text-slate-900">Comanda #${k.comandaNum} · Mesa ${k.tableNumber}</div>
+                <div class="text-[11px] text-slate-500">Mozo: ${k.waiter} · ${k.guests} comensales · ${k.time}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${k.status === 'pendiente' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${k.status === 'pendiente' ? 'EN PREPARACIÓN' : 'DESPACHADA'}</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              ${k.items.map(it => `
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-slate-900">${it.qty}x ${it.name}</div>
+                  ${it.notes ? `<div class="text-[11px] text-rose-700 font-semibold mt-0.5">Obs: ${it.notes}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+            ${k.status === 'pendiente' ? `
+              <button type="button" data-kds-dispatch="${k.id}" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs">
+                Despachar Comanda
+              </button>
+            ` : ''}
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('[data-kds-dispatch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = state.restaurant.kitchenQueue.find(x => x.id === btn.getAttribute('data-kds-dispatch'));
+            if (!k) return;
+            k.status = 'despachada';
+            const tb = state.restaurant.tables.find(t => t.id === k.tableId);
+            if (tb) {
+              const lineIds = new Set(k.items.map(i => i.lineId));
+              tb.items.forEach(it => {
+                if (lineIds.has(it.lineId)) it.status = 'despachado';
+              });
+            }
+            saveState();
+            renderShell();
+            showToast(`Comanda #${k.comandaNum} (Mesa ${k.tableNumber}) despachada.`, 'success');
+          });
+        });
+      }
+
+      document.querySelectorAll('.kds-filter-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          kitchenFilter = b.getAttribute('data-kds-filter');
+          renderKitchenView();
+        });
+      });
 
       function renderCourtsView() {
         const crt = state.courts || buildInitialState().courts;
